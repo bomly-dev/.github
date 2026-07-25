@@ -1,0 +1,112 @@
+name: Marketplace submission
+description: Suggest a plugin for the Bomly marketplace at bomly.dev/marketplace
+title: "Marketplace submission: "
+labels: ["marketplace"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building a plugin. Submissions are reviewed by hand and added
+        to the marketplace page once they check out — there is no automatic
+        listing. Fill in what you can; anything unclear we can sort out in the
+        thread.
+
+  - type: input
+    id: plugin-name
+    attributes:
+      label: Plugin name
+      description: The name to show on the card, e.g. "EOL Lifecycle".
+    validations:
+      required: true
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      description: Analyzers are not yet supported as external plugins.
+      options:
+        - detector
+        - matcher
+        - auditor
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-id
+    attributes:
+      label: Plugin ID
+      description: >-
+        The `id` from your `bomly-plugin.json`. This is what people run with
+        `bomly plugins enable`, so it appears verbatim in the install
+        instructions.
+    validations:
+      required: true
+
+  - type: input
+    id: release-tag
+    attributes:
+      label: Latest release tag
+      description: The exact tag, e.g. v0.1.4. Bomly installs by tag, not "latest".
+      placeholder: v0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: ecosystems
+    attributes:
+      label: Ecosystems
+      description: >-
+        Comma-separated, e.g. "npm, python". Write "all" if the plugin is not
+        tied to a particular ecosystem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: >-
+        One or two plain sentences describing what it does. Skip superlatives
+        and urgency — the marketplace copy stays instructive.
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: Apache-2.0
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: >-
+            Releases publish per-OS and per-architecture archives (`.tar.gz`,
+            plus `.zip` for Windows) and a `SHA256SUMS` asset.
+          required: true
+        - label: >-
+            `bomly plugins install github:owner/repo@tag` followed by
+            `bomly plugins enable <id>` works on a clean machine.
+          required: true
+        - label: The repository has an OSI-approved license and a README.
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Optional. Caveats, related plugins, or anything we should know.
+    validations:
+      required: false
