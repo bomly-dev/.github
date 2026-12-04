@@ -8,17 +8,23 @@ follow the [Security Policy](SECURITY.md) instead of opening a public issue.
 
 ## Project Focus
 
-- `bomly-cli` is the main command-line tool and SDK. Changes there usually need
-  Go tests and user-facing docs when behavior changes.
+- `bomly-cli` is the command-line tool and MCP server. Changes there usually
+  need Go tests and user-facing docs when behavior changes.
+- `bomly-sdk` is the public contract for building Bomly components and managed
+  plugins. Changes there need tests and care for compatibility, because the
+  CLI and every plugin pin it.
 - `bomly-guard` is the GitHub Action wrapper around `bomly diff`. Changes there
   usually need shell, JavaScript, and action behavior checks.
-- `bomly-plugin-*` repositories are example extensions that show how to build
-  detectors, matchers, and auditors on the public Bomly SDK.
-- Repositories under `examples/` are test fixtures. They may intentionally keep
-  unusual dependency state for scanner coverage.
+- `bomly-plugin-*` repositories hold detectors, matchers, auditors, and
+  analyzers built on the SDK. Some are built into the CLI; others are example
+  managed plugins. Start a new plugin from `bomly-plugin-template`.
+- `example-*` repositories, and the `WebGoat` fork, are test fixtures. They may
+  intentionally keep unusual dependency state for scanner coverage; some are
+  pinned and must not have their dependencies updated.
 
-Each repository may have a local `CONTRIBUTING.md` with setup, testing, release,
-or architecture details. Follow the local guide when it exists.
+Each repository may have a local `CONTRIBUTING.md` or `AGENTS.md` with setup,
+testing, release, or architecture details. Follow the local guide when it
+exists.
 
 ## Before Opening an Issue
 
@@ -45,10 +51,11 @@ or architecture details. Follow the local guide when it exists.
 
 Run the checks that match the repository you changed. Common examples:
 
-- Bomly CLI: `make test`, plus `make smoke` when detector, matcher, auditor, or
-  analyzer behavior changes.
+- Bomly CLI: `make test`, or `make verify` for every CI check. CI runs the
+  smoke suite once the pull request is approved.
+- Bomly SDK: `make test lint`.
 - Bomly Guard: `npm run lint:shell`, `npm run lint:js`, and `npm test`.
-- Plugin examples: `go test ./...` and the repository build command.
+- Plugins: `go test ./...` and the repository build command.
 
 If a check cannot run locally, note why in the pull request.
 
